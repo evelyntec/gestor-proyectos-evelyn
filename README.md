@@ -110,19 +110,24 @@ gestor-proyectos-evelyn/
    pip install -r requirements.txt
    ```
 
-4. Crear la base de datos:
+4. Crear el archivo de configuración local, que activa el modo de desarrollo:
+
+   - Windows: `copy .env.example .env`
+   - Linux o macOS: `cp .env.example .env`
+
+5. Crear la base de datos:
 
    ```bash
    python manage.py migrate
    ```
 
-5. Crear un superusuario para el sitio administrativo:
+6. Crear un superusuario para el sitio administrativo:
 
    ```bash
    python manage.py createsuperuser
    ```
 
-6. (Opcional) Cargar datos de ejemplo:
+7. (Opcional) Cargar datos de ejemplo:
 
    ```bash
    python manage.py cargar_demo
@@ -130,7 +135,7 @@ gestor-proyectos-evelyn/
 
    Crea la cuenta `evelyn` con contraseña `Evelyn2026!`, tres proyectos y varias tareas.
 
-7. Iniciar el servidor:
+8. Iniciar el servidor:
 
    ```bash
    python manage.py runserver
@@ -191,6 +196,12 @@ Definir variables de entorno antes de publicar:
 DJANGO_SECRET_KEY="una-clave-larga-y-secreta"
 DJANGO_DEBUG="False"
 DJANGO_ALLOWED_HOSTS="midominio.cl"
+```
+
+`DJANGO_DEBUG` parte en `False` y, sin una clave propia, la aplicación no inicia. La clave se genera con:
+
+```bash
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
 ```
 
 Con `DEBUG=False` se activan cookies seguras, redirección a HTTPS y HSTS. Luego ejecutar `python manage.py collectstatic`.
